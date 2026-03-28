@@ -14,11 +14,46 @@ public class CredentialService
     }
 
     /// <summary>
-    /// Default constructor reads from ~/.claude/
+    /// Default constructor searches common credential locations.
     /// </summary>
     public CredentialService()
-        : this(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".claude"))
+        : this(FindClaudeDir())
     {
+    }
+
+    private static string FindClaudeDir()
+    {
+        // Windows native: %USERPROFILE%\.claude
+        var windowsPath = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".claude");
+        if (File.Exists(Path.Combine(windowsPath, ".credentials.json")))
+            return windowsPath;
+
+        // WSL distros via \\wsl.localhost\ UNC path — scan home directories
+        try
+        {
+            var distros = new[] { "Ubuntu", "Ubuntu-22.04", "Ubuntu-24.04" };
+            foreach (var distro in distros)
+            {
+                var homePath = $@"\\wsl.localhost\{distro}\home";
+                if (!Directory.Exists(homePath))
+                    continue;
+
+                foreach (var userDir in Directory.GetDirectories(homePath))
+                {
+                    var candidate = Path.Combine(userDir, ".claude");
+                    if (File.Exists(Path.Combine(candidate, ".credentials.json")))
+                        return candidate;
+                }
+            }
+        }
+        catch
+        {
+            // UNC access may fail — fall through
+        }
+
+        // Fallback to Windows path (will show "not signed in" error)
+        return windowsPath;
     }
 
     public string? GetAccessToken()

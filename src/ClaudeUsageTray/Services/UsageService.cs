@@ -15,18 +15,30 @@ public class UsageService : IUsageService
     };
 
     private readonly HttpClient _httpClient;
-    private readonly string _accessToken;
+    private readonly Func<string?> _tokenProvider;
 
+    public UsageService(HttpClient httpClient, CredentialService credentialService)
+    {
+        _httpClient = httpClient;
+        _tokenProvider = credentialService.GetAccessToken;
+    }
+
+    /// <summary>
+    /// Test constructor — uses a fixed token.
+    /// </summary>
     public UsageService(HttpClient httpClient, string accessToken)
     {
         _httpClient = httpClient;
-        _accessToken = accessToken;
+        _tokenProvider = () => accessToken;
     }
 
     public async Task<UsageResponse> GetUsageAsync()
     {
+        var accessToken = _tokenProvider()
+            ?? throw new HttpRequestException("No credentials found", null, System.Net.HttpStatusCode.Unauthorized);
+
         using var request = new HttpRequestMessage(HttpMethod.Get, UsageEndpoint);
-        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _accessToken);
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
         request.Headers.Add("anthropic-beta", "oauth-2025-04-20");
 
         var response = await _httpClient.SendAsync(request);

@@ -26,6 +26,7 @@
     <Compile Remove="ViewModels\RelayCommand.cs" />
     <Compile Remove="ViewModels\UsageViewModel.cs" />
     <Compile Remove="Views\UsagePopup.xaml.cs" />
+    <Compile Remove="Views\TrayHostWindow.xaml.cs" />
     <Compile Remove="Converters\UtilizationColorConverter.cs" />
     <Compile Remove="Converters\NullToCollapsedConverter.cs" />
     <Compile Remove="Converters\PercentToWidthConverter.cs" />

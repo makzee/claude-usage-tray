@@ -29,13 +29,13 @@
             <!-- Title -->
             <TextBlock Text="Claude Usage"
                        Foreground="{StaticResource TextBrush}"
-                       FontSize="15" FontWeight="SemiBold"
+                       FontSize="17" FontWeight="SemiBold"
                        Margin="0,0,0,12"/>
 
             <!-- Error message -->
             <TextBlock Text="{Binding ErrorMessage}"
                        Foreground="{StaticResource NegativeBrush}"
-                       FontSize="12"
+                       FontSize="14"
                        TextWrapping="Wrap"
                        MaxWidth="280"
                        Margin="0,0,0,8"
@@ -50,10 +50,10 @@
                             <DockPanel Margin="0,0,0,4">
                                 <TextBlock Text="{Binding Label}"
                                            Foreground="{StaticResource TextBrush}"
-                                           FontSize="13"
+                                           FontSize="15"
                                            DockPanel.Dock="Left"/>
                                 <TextBlock Foreground="{Binding Utilization, Converter={StaticResource UtilizationColor}}"
-                                           FontSize="13" FontWeight="SemiBold"
+                                           FontSize="15" FontWeight="SemiBold"
                                            HorizontalAlignment="Right">
                                     <TextBlock.Text>
                                         <Binding Path="Utilization" StringFormat="{}{0:F0}%"/>
@@ -80,7 +80,7 @@
                             <!-- Reset time -->
                             <TextBlock Text="{Binding ResetText}"
                                        Foreground="{StaticResource TextSecondaryBrush}"
-                                       FontSize="11"
+                                       FontSize="13"
                                        Margin="0,3,0,0"/>
                         </StackPanel>
                     </DataTemplate>
@@ -91,12 +91,12 @@
             <DockPanel Margin="0,4,0,0">
                 <TextBlock Text="{Binding StatusText}"
                            Foreground="{StaticResource TextSecondaryBrush}"
-                           FontSize="11"
+                           FontSize="13"
                            VerticalAlignment="Center"
                            DockPanel.Dock="Left"/>
                 <Button Content="Refresh"
                         Command="{Binding RefreshCommand}"
-                        FontSize="11"
+                        FontSize="13"
                         Padding="8,3"
                         HorizontalAlignment="Right"/>
             </DockPanel>

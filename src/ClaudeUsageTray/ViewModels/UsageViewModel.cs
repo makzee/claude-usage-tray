@@ -188,17 +188,23 @@ public class UsageViewModel : ViewModelBase
         if (remaining.TotalSeconds <= 0)
             return "Resetting soon";
 
-        if (key == "five_hour")
+        // Use countdown format for session, or weekly when < 24 hours away
+        if (key == "five_hour" || remaining.TotalHours < 12)
         {
             if (remaining.TotalMinutes < 1)
                 return "Resets in < 1 minute";
             if (remaining.TotalHours < 1)
-                return $"Resets in {(int)remaining.TotalMinutes}m";
+                return $"Resets in {(int)Math.Round(remaining.TotalMinutes)}m";
             return $"Resets in {(int)remaining.TotalHours}h {remaining.Minutes}m";
         }
 
-        // Weekly categories: show day and time
-        var local = resetsAt.ToLocalTime();
+        // Weekly categories: show day and time, rounded to nearest minute
+        var rounded = new DateTimeOffset(
+            resetsAt.Year, resetsAt.Month, resetsAt.Day,
+            resetsAt.Hour, resetsAt.Minute, 0, resetsAt.Offset);
+        if (resetsAt.Second >= 30)
+            rounded = rounded.AddMinutes(1);
+        var local = rounded.ToLocalTime();
         return $"Resets {local:ddd h:mm tt}";
     }
 }

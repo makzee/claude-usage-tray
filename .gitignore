@@ -1,0 +1,6 @@
+bin/
+obj/
+publish/
+.idea/
+*.user
+icon-candidates/
