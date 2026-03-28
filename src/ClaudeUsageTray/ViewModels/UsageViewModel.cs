@@ -58,7 +58,7 @@ public class UsageViewModel : ViewModelBase
     public UsageViewModel(IUsageService usageService)
     {
         _usageService = usageService;
-        RefreshCommand = new RelayCommand(async () => await RefreshAsync());
+        RefreshCommand = new RelayCommand(() => RefreshAsync());
     }
 
     public ObservableCollection<UsageCategoryItem> Categories { get; } = new();
@@ -184,6 +184,9 @@ public class UsageViewModel : ViewModelBase
     private static string FormatResetTime(string key, DateTimeOffset resetsAt)
     {
         var remaining = resetsAt - DateTimeOffset.Now;
+
+        if (remaining.TotalSeconds <= 0)
+            return "Resetting soon";
 
         if (key == "five_hour")
         {

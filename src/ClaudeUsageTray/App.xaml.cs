@@ -40,7 +40,6 @@ public partial class App : Application
         {
             IconSource = new System.Windows.Media.Imaging.BitmapImage(
                 new Uri("pack://application:,,,/Assets/icon.ico")),
-            ToolTipText = "Claude Usage",
             ContextMenu = CreateContextMenu()
         };
 
@@ -52,7 +51,7 @@ public partial class App : Application
         var menu = new System.Windows.Controls.ContextMenu();
 
         var showItem = new System.Windows.Controls.MenuItem { Header = "Show Usage" };
-        showItem.Click += async (_, _) => await TogglePopup();
+        showItem.Click += async (_, _) => await ShowPopup();
         menu.Items.Add(showItem);
 
         menu.Items.Add(new System.Windows.Controls.Separator());
@@ -68,6 +67,15 @@ public partial class App : Application
         return menu;
     }
 
+    private async Task ShowPopup()
+    {
+        if (_popup is null || _viewModel is null) return;
+
+        _viewModel.UpdateStatusText();
+        _popup.ShowAtTray();
+        await _viewModel.RefreshAsync();
+    }
+
     private async Task TogglePopup()
     {
         if (_popup is null || _viewModel is null) return;
@@ -78,9 +86,7 @@ public partial class App : Application
         }
         else
         {
-            _viewModel.UpdateStatusText();
-            _popup.ShowAtTray();
-            await _viewModel.RefreshAsync();
+            await ShowPopup();
         }
     }
 
