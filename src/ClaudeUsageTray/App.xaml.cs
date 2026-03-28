@@ -10,6 +10,7 @@ namespace ClaudeUsageTray;
 public partial class App : Application
 {
     private TrayHostWindow? _hostWindow;
+    private HttpClient? _httpClient;
 
     protected override void OnStartup(StartupEventArgs e)
     {
@@ -18,8 +19,8 @@ public partial class App : Application
         try
         {
             var credentialService = new WindowsCredentialService();
-            var httpClient = new HttpClient();
-            var usageService = new UsageService(httpClient, credentialService);
+            _httpClient = new HttpClient();
+            var usageService = new UsageService(_httpClient, credentialService);
 
             var viewModel = new UsageViewModel(usageService);
             _hostWindow = new TrayHostWindow(viewModel);
@@ -32,5 +33,11 @@ public partial class App : Application
                 MessageBoxButton.OK, MessageBoxImage.Error);
             Shutdown(1);
         }
+    }
+
+    protected override void OnExit(ExitEventArgs e)
+    {
+        _httpClient?.Dispose();
+        base.OnExit(e);
     }
 }

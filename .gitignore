@@ -3,5 +3,10 @@ obj/
 publish/
 publish-*/
 .idea/
+.vs/
 *.user
+*.suo
+*.DotSettings
+*.nupkg
+TestResults/
 icon-candidates/

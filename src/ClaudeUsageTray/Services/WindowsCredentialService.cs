@@ -25,10 +25,13 @@ public class WindowsCredentialService : CredentialService
         // WSL distros via \\wsl.localhost\ UNC path — scan home directories
         try
         {
-            var distros = new[] { "Ubuntu", "Ubuntu-22.04", "Ubuntu-24.04" };
-            foreach (var distro in distros)
+            var wslRoot = @"\\wsl.localhost";
+            if (!Directory.Exists(wslRoot))
+                return windowsPath;
+
+            foreach (var distroDir in Directory.GetDirectories(wslRoot))
             {
-                var homePath = $@"\\wsl.localhost\{distro}\home";
+                var homePath = Path.Combine(distroDir, "home");
                 if (!Directory.Exists(homePath))
                     continue;
 

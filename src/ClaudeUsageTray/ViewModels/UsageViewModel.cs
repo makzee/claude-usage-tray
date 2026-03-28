@@ -178,6 +178,7 @@ public class UsageViewModel : ViewModelBase
 
         // Unknown future key: convert snake_case to Title Case
         return string.Join(" ", key.Split('_')
+            .Where(w => w.Length > 0)
             .Select(w => char.ToUpper(w[0]) + w[1..]));
     }
 

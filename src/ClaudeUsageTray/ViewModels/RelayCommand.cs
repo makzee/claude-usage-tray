@@ -36,9 +36,9 @@ public class RelayCommand : ICommand
             {
                 await _executeAsync();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // Swallow — async commands handle their own errors
+                System.Diagnostics.Debug.WriteLine($"RelayCommand async error: {ex}");
             }
         }
         else
