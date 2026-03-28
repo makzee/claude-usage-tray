@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "dgSpecHash": "lXDD4ou5sgs=",
+  "success": true,
+  "projectFilePath": "/home/reike/projects/claude-usage-tray/src/ClaudeUsageTray/ClaudeUsageTray.csproj",
+  "expectedPackageFiles": [
+    "/home/reike/.nuget/packages/h.generatedicons.system.drawing/2.4.1/h.generatedicons.system.drawing.2.4.1.nupkg.sha512",
+    "/home/reike/.nuget/packages/h.notifyicon/2.4.1/h.notifyicon.2.4.1.nupkg.sha512",
+    "/home/reike/.nuget/packages/h.notifyicon.wpf/2.4.1/h.notifyicon.wpf.2.4.1.nupkg.sha512",
+    "/home/reike/.nuget/packages/microsoft.win32.systemevents/10.0.0/microsoft.win32.systemevents.10.0.0.nupkg.sha512",
+    "/home/reike/.nuget/packages/system.drawing.common/10.0.0/system.drawing.common.10.0.0.nupkg.sha512",
+    "/home/reike/.nuget/packages/system.memory/4.6.0/system.memory.4.6.0.nupkg.sha512",
+    "/home/reike/.nuget/packages/system.runtime.compilerservices.unsafe/6.1.0/system.runtime.compilerservices.unsafe.6.1.0.nupkg.sha512",
+    "/home/reike/.nuget/packages/system.valuetuple/4.5.0/system.valuetuple.4.5.0.nupkg.sha512",
+    "/home/reike/.nuget/packages/microsoft.netcore.app.ref/8.0.25/microsoft.netcore.app.ref.8.0.25.nupkg.sha512",
+    "/home/reike/.nuget/packages/microsoft.windowsdesktop.app.ref/8.0.25/microsoft.windowsdesktop.app.ref.8.0.25.nupkg.sha512",
+    "/home/reike/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.25/microsoft.aspnetcore.app.ref.8.0.25.nupkg.sha512",
+    "/home/reike/.nuget/packages/microsoft.netcore.app.host.linux-x64/8.0.25/microsoft.netcore.app.host.linux-x64.8.0.25.nupkg.sha512",
+    "/home/reike/.nuget/packages/microsoft.windows.sdk.net.ref/10.0.19041.57/microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1701",
+      "level": "Warning",
+      "message": "Package 'H.NotifyIcon.Wpf 2.4.1' was restored using '.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1' instead of the project target framework 'net8.0-windows10.0.19041'. This package may not be fully compatible with your project.",
+      "projectPath": "/home/reike/projects/claude-usage-tray/src/ClaudeUsageTray/ClaudeUsageTray.csproj",
+      "warningLevel": 1,
+      "filePath": "/home/reike/projects/claude-usage-tray/src/ClaudeUsageTray/ClaudeUsageTray.csproj",
+      "libraryId": "H.NotifyIcon.Wpf",
+      "targetGraphs": [
+        "net8.0-windows10.0.19041"
+      ]
+    }
+  ]
+}
