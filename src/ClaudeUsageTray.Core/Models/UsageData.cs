@@ -1,4 +1,4 @@
-namespace ClaudeUsageTray.Models;
+namespace ClaudeUsageTray.Core.Models;
 
 /// <summary>
 /// A single usage category (e.g., five_hour, seven_day, seven_day_sonnet).

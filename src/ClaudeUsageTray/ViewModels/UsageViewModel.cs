@@ -1,7 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Net.Http;
-using ClaudeUsageTray.Models;
-using ClaudeUsageTray.Services;
+using ClaudeUsageTray.Core.Models;
+using ClaudeUsageTray.Core.Services;
 
 namespace ClaudeUsageTray.ViewModels;
 

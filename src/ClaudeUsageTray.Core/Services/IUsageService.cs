@@ -1,6 +1,6 @@
-using ClaudeUsageTray.Models;
+using ClaudeUsageTray.Core.Models;
 
-namespace ClaudeUsageTray.Services;
+namespace ClaudeUsageTray.Core.Services;
 
 public interface IUsageService
 {

@@ -1,7 +1,7 @@
 using System.Net;
 using System.Text;
-using ClaudeUsageTray.Models;
-using ClaudeUsageTray.Services;
+using ClaudeUsageTray.Core.Models;
+using ClaudeUsageTray.Core.Services;
 using Moq;
 using Moq.Protected;
 
@@ -41,7 +41,7 @@ public class UsageServiceTests
     public async Task GetUsageAsync_ParsesNonNullCategories()
     {
         var client = CreateMockHttpClient(FullResponse);
-        var service = new UsageService(client, "test-token");
+        var service = new UsageService(client, () => "test-token");
 
         var result = await service.GetUsageAsync();
 
@@ -55,7 +55,7 @@ public class UsageServiceTests
     public async Task GetUsageAsync_ParsesUtilizationValues()
     {
         var client = CreateMockHttpClient(FullResponse);
-        var service = new UsageService(client, "test-token");
+        var service = new UsageService(client, () => "test-token");
 
         var result = await service.GetUsageAsync();
 
@@ -68,7 +68,7 @@ public class UsageServiceTests
     public async Task GetUsageAsync_ParsesResetTimes()
     {
         var client = CreateMockHttpClient(FullResponse);
-        var service = new UsageService(client, "test-token");
+        var service = new UsageService(client, () => "test-token");
 
         var result = await service.GetUsageAsync();
 
@@ -81,7 +81,7 @@ public class UsageServiceTests
     public async Task GetUsageAsync_ExcludesExtraUsage()
     {
         var client = CreateMockHttpClient(FullResponse);
-        var service = new UsageService(client, "test-token");
+        var service = new UsageService(client, () => "test-token");
 
         var result = await service.GetUsageAsync();
 
@@ -92,7 +92,7 @@ public class UsageServiceTests
     public async Task GetUsageAsync_ExcludesNullEntries()
     {
         var client = CreateMockHttpClient(FullResponse);
-        var service = new UsageService(client, "test-token");
+        var service = new UsageService(client, () => "test-token");
 
         var result = await service.GetUsageAsync();
 
@@ -112,7 +112,7 @@ public class UsageServiceTests
                 ItExpr.IsAny<CancellationToken>())
             .ThrowsAsync(new HttpRequestException("Network error"));
         var client = new HttpClient(handler.Object);
-        var service = new UsageService(client, "test-token");
+        var service = new UsageService(client, () => "test-token");
 
         await Assert.ThrowsAsync<HttpRequestException>(() => service.GetUsageAsync());
     }
@@ -121,7 +121,7 @@ public class UsageServiceTests
     public async Task GetUsageAsync_401_ThrowsHttpRequestException()
     {
         var client = CreateMockHttpClient("{}", HttpStatusCode.Unauthorized);
-        var service = new UsageService(client, "bad-token");
+        var service = new UsageService(client, () => "bad-token");
 
         await Assert.ThrowsAsync<HttpRequestException>(() => service.GetUsageAsync());
     }
@@ -142,7 +142,7 @@ public class UsageServiceTests
                 Content = new StringContent("{}", Encoding.UTF8, "application/json")
             });
         var client = new HttpClient(handler.Object);
-        var service = new UsageService(client, "my-token-123");
+        var service = new UsageService(client, () => "my-token-123");
 
         await service.GetUsageAsync();
 

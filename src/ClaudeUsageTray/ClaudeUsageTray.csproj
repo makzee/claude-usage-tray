@@ -1,35 +1,24 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0-windows10.0.19041;net8.0</TargetFrameworks>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
 
-  <PropertyGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0-windows'))">
-    <OutputType>WinExe</OutputType>
-    <UseWPF>true</UseWPF>
-  </PropertyGroup>
-
-  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0-windows'))">
+  <ItemGroup>
     <PackageReference Include="H.NotifyIcon.Wpf" Version="2.4.1" />
   </ItemGroup>
 
-  <ItemGroup Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0-windows'))">
-    <Resource Include="Assets\icon.ico" />
+  <ItemGroup>
+    <ProjectReference Include="..\ClaudeUsageTray.Core\ClaudeUsageTray.Core.csproj" />
   </ItemGroup>
 
-  <ItemGroup Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0-windows'))">
-    <Compile Remove="AssemblyInfo.cs" />
-    <Compile Remove="App.xaml.cs" />
-    <Compile Remove="ViewModels\RelayCommand.cs" />
-    <Compile Remove="ViewModels\UsageViewModel.cs" />
-    <Compile Remove="Views\UsagePopup.xaml.cs" />
-    <Compile Remove="Views\TrayHostWindow.xaml.cs" />
-    <Compile Remove="Converters\UtilizationColorConverter.cs" />
-    <Compile Remove="Converters\NullToCollapsedConverter.cs" />
-    <Compile Remove="Converters\PercentToWidthConverter.cs" />
+  <ItemGroup>
+    <Resource Include="Assets\icon.ico" />
   </ItemGroup>
 
 </Project>

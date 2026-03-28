@@ -1,23 +1,16 @@
-using System;
 using System.IO;
-using System.Text.Json;
+using ClaudeUsageTray.Core.Services;
 
 namespace ClaudeUsageTray.Services;
 
-public class CredentialService
+/// <summary>
+/// Windows-specific credential discovery. Checks the Windows user profile
+/// and WSL distro home directories for Claude credentials.
+/// </summary>
+public class WindowsCredentialService : CredentialService
 {
-    private readonly string _credentialsPath;
-
-    public CredentialService(string claudeDir)
-    {
-        _credentialsPath = Path.Combine(claudeDir, ".credentials.json");
-    }
-
-    /// <summary>
-    /// Default constructor searches common credential locations.
-    /// </summary>
-    public CredentialService()
-        : this(FindClaudeDir())
+    public WindowsCredentialService()
+        : base(FindClaudeDir())
     {
     }
 
@@ -54,29 +47,5 @@ public class CredentialService
 
         // Fallback to Windows path (will show "not signed in" error)
         return windowsPath;
-    }
-
-    public string? GetAccessToken()
-    {
-        try
-        {
-            if (!File.Exists(_credentialsPath))
-                return null;
-
-            var json = File.ReadAllText(_credentialsPath);
-            using var doc = JsonDocument.Parse(json);
-
-            if (doc.RootElement.TryGetProperty("claudeAiOauth", out var oauth) &&
-                oauth.TryGetProperty("accessToken", out var token))
-            {
-                return token.GetString();
-            }
-
-            return null;
-        }
-        catch
-        {
-            return null;
-        }
     }
 }

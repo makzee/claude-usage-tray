@@ -1,4 +1,4 @@
-using ClaudeUsageTray.Services;
+using ClaudeUsageTray.Core.Services;
 
 namespace ClaudeUsageTray.Tests;
 

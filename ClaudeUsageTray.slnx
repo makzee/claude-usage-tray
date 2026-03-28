@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/ClaudeUsageTray.Core/ClaudeUsageTray.Core.csproj" />
     <Project Path="src/ClaudeUsageTray/ClaudeUsageTray.csproj" />
   </Folder>
   <Folder Name="/tests/">

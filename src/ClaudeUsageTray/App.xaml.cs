@@ -1,5 +1,6 @@
 using System.Net.Http;
 using System.Windows;
+using ClaudeUsageTray.Core.Services;
 using ClaudeUsageTray.Services;
 using ClaudeUsageTray.ViewModels;
 using ClaudeUsageTray.Views;
@@ -16,7 +17,7 @@ public partial class App : Application
 
         try
         {
-            var credentialService = new CredentialService();
+            var credentialService = new WindowsCredentialService();
             var httpClient = new HttpClient();
             var usageService = new UsageService(httpClient, credentialService);
 

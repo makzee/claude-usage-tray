@@ -4,7 +4,6 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
   </PropertyGroup>
@@ -22,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\ClaudeUsageTray\ClaudeUsageTray.csproj" />
+    <ProjectReference Include="..\..\src\ClaudeUsageTray.Core\ClaudeUsageTray.Core.csproj" />
   </ItemGroup>
 
 </Project>

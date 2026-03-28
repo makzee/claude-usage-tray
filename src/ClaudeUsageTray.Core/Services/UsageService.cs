@@ -1,9 +1,8 @@
-using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text.Json;
-using ClaudeUsageTray.Models;
+using ClaudeUsageTray.Core.Models;
 
-namespace ClaudeUsageTray.Services;
+namespace ClaudeUsageTray.Core.Services;
 
 public class UsageService : IUsageService
 {
@@ -24,12 +23,13 @@ public class UsageService : IUsageService
     }
 
     /// <summary>
-    /// Test constructor — uses a fixed token.
+    /// Constructor that accepts any token provider function.
+    /// Useful for testing or platform-specific token sources (e.g., macOS Keychain).
     /// </summary>
-    public UsageService(HttpClient httpClient, string accessToken)
+    public UsageService(HttpClient httpClient, Func<string?> tokenProvider)
     {
         _httpClient = httpClient;
-        _tokenProvider = () => accessToken;
+        _tokenProvider = tokenProvider;
     }
 
     public async Task<UsageResponse> GetUsageAsync()
