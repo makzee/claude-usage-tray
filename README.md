@@ -1,8 +1,8 @@
 # Claude Usage Tray
 
-A Windows system tray app that shows your Claude Code usage limits at a glance. No more navigating to Settings > Usage in the Claude app.
+A cross-platform system tray / menu bar app that shows your Claude Code usage limits at a glance. No more navigating to Settings > Usage in the Claude app.
 
-![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4) ![Windows](https://img.shields.io/badge/platform-Windows-0078D6) ![License](https://img.shields.io/badge/license-MIT-green)
+![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4) ![Windows](https://img.shields.io/badge/platform-Windows-0078D6) ![macOS](https://img.shields.io/badge/platform-macOS-000000) ![Linux](https://img.shields.io/badge/platform-Linux-FCC624) ![License](https://img.shields.io/badge/license-MIT-green)
 
 ## What It Shows
 
@@ -15,23 +15,29 @@ The popup uses color-coded progress bars: green (0-60%), yellow (60-85%), red (8
 
 ## How It Works
 
-Click the tray icon to fetch your current usage from Anthropic's OAuth endpoint. Data is fetched on demand only — no background polling, no battery drain.
+Click the tray icon (Windows/Linux) or menu bar icon (macOS) to fetch your current usage from Anthropic's OAuth endpoint. Data is fetched on demand only — no background polling, no battery drain.
 
-The app reads your Claude Code OAuth token from `~/.claude/.credentials.json`. If you're running Claude Code from WSL, it automatically finds your credentials via the `\\wsl.localhost\` path.
+The app reads your Claude Code OAuth token from `~/.claude/.credentials.json`. On Windows, if you're running Claude Code from WSL, it automatically finds your credentials via the `\\wsl.localhost\` path.
 
 ## Requirements
 
-- Windows 10 or later
-- [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) (download the "Desktop Runtime" installer for x64)
+- [.NET 8 Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
 - An active Claude Pro or Max subscription with Claude Code
+
+**Platform support:**
+- **Windows** 10 or later
+- **macOS** 12 (Monterey) or later
+- **Linux** with a system tray (most desktop environments)
 
 ## Download
 
-Download the latest release from the [Releases page](../../releases).
+Download the latest release for your platform from the [Releases page](../../releases).
 
-Extract the zip and run `ClaudeUsageTray.exe`.
+- **Windows:** Extract the zip and run `ClaudeUsageTray.exe`
+- **macOS:** Extract and move to Applications (or run directly)
+- **Linux:** Extract and run `ClaudeUsageTray`
 
-> **Note:** The app is not code-signed, so Windows SmartScreen may show a warning on first run. Click "More info" then "Run anyway." You can verify the source and build it yourself if you prefer.
+> **Note:** The app is not code-signed. Windows SmartScreen or macOS Gatekeeper may show a warning on first run. You can verify the source and build it yourself if you prefer.
 
 ## Building From Source
 
@@ -42,23 +48,24 @@ dotnet build
 dotnet test
 ```
 
-To publish a release build:
+To publish a release build for your platform:
 
 ```bash
-dotnet publish src/ClaudeUsageTray/ -f net8.0-windows10.0.19041 -c Release -o ./publish
+dotnet publish src/ClaudeUsageTray/ -r win-x64 -c Release -o ./publish      # Windows
+dotnet publish src/ClaudeUsageTray/ -r osx-arm64 -c Release -o ./publish     # macOS (Apple Silicon)
+dotnet publish src/ClaudeUsageTray/ -r osx-x64 -c Release -o ./publish       # macOS (Intel)
+dotnet publish src/ClaudeUsageTray/ -r linux-x64 -c Release -o ./publish     # Linux
 ```
 
 ## Project Structure
 
 ```
 src/
-  ClaudeUsageTray.Core/     # Portable .NET 8 library (models, services)
-  ClaudeUsageTray/           # WPF app (Windows UI, tray icon)
+  ClaudeUsageTray.Core/     # Portable .NET 8 library (models, services, ViewModels)
+  ClaudeUsageTray/           # Avalonia desktop app (UI, tray icon)
 tests/
   ClaudeUsageTray.Tests/     # Unit tests (xUnit)
 ```
-
-The Core library is platform-independent, designed for reuse by a future macOS client.
 
 ## How Authentication Works
 
@@ -72,9 +79,9 @@ You need to have run `claude` at least once to generate the credentials file.
 
 Contributions are welcome! Some ideas:
 
-- **macOS support** — The Core library is ready. A Mac client would need a menu bar UI and a credential service that reads from macOS Keychain (or `~/.claude/.credentials.json`).
-- **Auto-start on login** — Add a Windows startup registry entry
+- **Auto-start on login** — Startup entry for Windows/macOS/Linux
 - **Notifications** — Alert when approaching usage limits
+- **macOS .app bundle** — Proper application bundle with code signing
 
 ## License
 
