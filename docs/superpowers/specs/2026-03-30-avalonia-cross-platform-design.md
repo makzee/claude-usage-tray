@@ -39,7 +39,7 @@ src/
     Resources/
       DarkTheme.axaml                # Avalonia resource dictionary
     Assets/
-      app-icon.png                   # Cross-platform icon
+      app-icon.png                   # Cross-platform icon (converted from existing icon.ico)
 
 tests/
   ClaudeUsageTray.Tests/             # Unchanged
@@ -54,7 +54,7 @@ tests/
 ### What moves to Core (already platform-agnostic)
 
 - `ViewModelBase` — `INotifyPropertyChanged` base
-- `RelayCommand` — `ICommand` implementation
+- `RelayCommand` — `ICommand` implementation. Note: uses `System.Windows.Input.ICommand` which is a historical namespace that lives in the cross-platform `System.Runtime` assembly in .NET 8 — compiles fine under plain `net8.0`, no changes needed.
 - `UsageViewModel` — presentation logic, label formatting, reset time formatting
 
 ### What gets replaced (WPF -> Avalonia)
@@ -177,6 +177,10 @@ Update existing GitHub Actions workflow to build for multiple RIDs (win-x64, osx
 | Dark theme renders slightly differently than WPF | Low | Visual testing on each platform |
 | `UtilizationColorConverter` API difference | Low | Minor adaptation: `IBrush` instead of WPF `SolidColorBrush` |
 | Core library and tests untouched | None | Business logic guaranteed correct through migration |
+
+## Icon Migration
+
+The current project uses `Assets/icon.ico` (Windows ICO format). Avalonia supports `.ico` on Windows but `.png` is preferred for cross-platform. Convert the existing icon to `.png` and include both formats — `.png` as the primary asset, `.ico` retained for Windows executable embedding if needed.
 
 ## Out of Scope
 
