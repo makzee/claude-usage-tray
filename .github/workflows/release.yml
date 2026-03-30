@@ -9,8 +9,24 @@ permissions:
   contents: write
 
 jobs:
-  build-and-release:
-    runs-on: windows-latest
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+            artifact: ClaudeUsageTray-win-x64
+          - os: macos-latest
+            rid: osx-arm64
+            artifact: ClaudeUsageTray-osx-arm64
+          - os: macos-13
+            rid: osx-x64
+            artifact: ClaudeUsageTray-osx-x64
+          - os: ubuntu-latest
+            rid: linux-x64
+            artifact: ClaudeUsageTray-linux-x64
+
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
@@ -29,13 +45,33 @@ jobs:
         run: dotnet test --configuration Release --no-build
 
       - name: Publish
-        run: dotnet publish src/ClaudeUsageTray/ -f net8.0-windows10.0.19041 -c Release -o ./publish
+        run: dotnet publish src/ClaudeUsageTray/ -r ${{ matrix.rid }} -c Release -o ./publish
 
-      - name: Zip release
-        run: Compress-Archive -Path ./publish/* -DestinationPath ./ClaudeUsageTray-${{ github.ref_name }}.zip
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ./publish/
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Zip artifacts
+        run: |
+          cd artifacts
+          for dir in */; do
+            name="${dir%/}"
+            zip -r "../${name}-${{ github.ref_name }}.zip" "$dir"
+          done
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: ClaudeUsageTray-${{ github.ref_name }}.zip
+          files: "*.zip"
           generate_release_notes: true
