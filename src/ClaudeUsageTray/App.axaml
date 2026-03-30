@@ -1,0 +1,21 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:ClaudeUsageTray.Converters"
+             x:Class="ClaudeUsageTray.App">
+
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="/Resources/DarkTheme.axaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <converters:UtilizationColorConverter x:Key="UtilizationColor"/>
+            <converters:PercentToWidthConverter x:Key="PercentToWidth"/>
+        </ResourceDictionary>
+    </Application.Resources>
+
+</Application>

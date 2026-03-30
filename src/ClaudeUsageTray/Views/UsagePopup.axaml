@@ -1,0 +1,83 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ClaudeUsageTray.Views.UsagePopup"
+        SystemDecorations="None"
+        TransparencyLevelHint="Transparent"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True"
+        SizeToContent="WidthAndHeight"
+        MinWidth="300"
+        CanResize="False">
+
+    <Border Background="{StaticResource BackgroundBrush}"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            Padding="16"
+            Margin="4"
+            BoxShadow="0 2 12 0 #66000000">
+
+        <StackPanel>
+            <TextBlock Text="Claude Usage"
+                       Foreground="{StaticResource TextBrush}"
+                       FontSize="17" FontWeight="SemiBold"
+                       Margin="0,0,0,12"/>
+
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Foreground="{StaticResource NegativeBrush}"
+                       FontSize="14"
+                       TextWrapping="Wrap"
+                       MaxWidth="280"
+                       Margin="0,0,0,8"
+                       IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+            <ItemsControl ItemsSource="{Binding Categories}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="0,0,0,12">
+                            <DockPanel Margin="0,0,0,4">
+                                <TextBlock Text="{Binding Label}"
+                                           Foreground="{StaticResource TextBrush}"
+                                           FontSize="15"
+                                           DockPanel.Dock="Left"/>
+                                <TextBlock Foreground="{Binding Utilization, Converter={StaticResource UtilizationColor}}"
+                                           FontSize="15" FontWeight="SemiBold"
+                                           HorizontalAlignment="Right"
+                                           Text="{Binding Utilization, StringFormat={}{0:F0}%}"/>
+                            </DockPanel>
+
+                            <Panel Height="6">
+                                <Border Background="{StaticResource ProgressTrackBrush}"
+                                        CornerRadius="3"/>
+                                <Border CornerRadius="3"
+                                        HorizontalAlignment="Left"
+                                        Background="{Binding Utilization, Converter={StaticResource UtilizationColor}}"
+                                        Width="{Binding Utilization, Converter={StaticResource PercentToWidth}}"/>
+                            </Panel>
+
+                            <TextBlock Text="{Binding ResetText}"
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       FontSize="13"
+                                       Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <DockPanel Margin="0,4,0,0">
+                <TextBlock Text="{Binding StatusText}"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           FontSize="13"
+                           VerticalAlignment="Center"
+                           DockPanel.Dock="Left"/>
+                <Button Content="Refresh"
+                        Command="{Binding RefreshCommand}"
+                        FontSize="13"
+                        Padding="8,3"
+                        HorizontalAlignment="Right"
+                        Theme="{StaticResource DarkButton}"/>
+            </DockPanel>
+        </StackPanel>
+    </Border>
+</Window>

@@ -1,0 +1,39 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Color x:Key="BackgroundColor">#FF1A1A2E</Color>
+    <Color x:Key="SurfaceColor">#FF22223A</Color>
+    <Color x:Key="BorderColor">#FF2A2A4A</Color>
+    <Color x:Key="TextColor">#FFE0E0E0</Color>
+    <Color x:Key="TextSecondaryColor">#FFBBBBBB</Color>
+    <Color x:Key="AccentColor">#FF90CAF9</Color>
+    <Color x:Key="PositiveColor">#FF4CAF50</Color>
+    <Color x:Key="WarningColor">#FFFFC107</Color>
+    <Color x:Key="NegativeColor">#FFF44336</Color>
+    <Color x:Key="ProgressTrackColor">#FF333355</Color>
+
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+    <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="PositiveBrush" Color="{StaticResource PositiveColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+    <SolidColorBrush x:Key="NegativeBrush" Color="{StaticResource NegativeColor}"/>
+    <SolidColorBrush x:Key="ProgressTrackBrush" Color="{StaticResource ProgressTrackColor}"/>
+
+    <ControlTheme x:Key="DarkButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="4"/>
+        <Setter Property="Padding" Value="12,4"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#FF3A3A5A"/>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>
