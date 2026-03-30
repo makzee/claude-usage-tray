@@ -48,6 +48,23 @@ public partial class App : Application
             var viewModel = new UsageViewModel(usageService);
 
             var popup = new UsagePopup { DataContext = viewModel };
+            var isRefreshing = false;
+
+            async Task ShowAndRefresh()
+            {
+                if (isRefreshing) return;
+                isRefreshing = true;
+                try
+                {
+                    viewModel.UpdateStatusText();
+                    popup.ShowAtTray();
+                    await viewModel.RefreshAsync();
+                }
+                finally
+                {
+                    isRefreshing = false;
+                }
+            }
 
             _trayIcon = new TrayIcon
             {
@@ -57,12 +74,7 @@ public partial class App : Application
             };
 
             var showItem = new NativeMenuItem("Show Usage");
-            showItem.Click += async (_, _) =>
-            {
-                viewModel.UpdateStatusText();
-                popup.ShowAtTray();
-                await viewModel.RefreshAsync();
-            };
+            showItem.Click += async (_, _) => await ShowAndRefresh();
 
             var quitItem = new NativeMenuItem("Quit");
             quitItem.Click += (_, _) =>
@@ -82,9 +94,7 @@ public partial class App : Application
                 }
                 else
                 {
-                    viewModel.UpdateStatusText();
-                    popup.ShowAtTray();
-                    await viewModel.RefreshAsync();
+                    await ShowAndRefresh();
                 }
             };
 
