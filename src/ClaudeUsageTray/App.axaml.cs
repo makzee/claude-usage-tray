@@ -13,6 +13,7 @@ namespace ClaudeUsageTray;
 public partial class App : Application
 {
     private HttpClient? _httpClient;
+    private TrayIcon? _trayIcon;
 
     public override void Initialize()
     {
@@ -32,7 +33,7 @@ public partial class App : Application
 
             var popup = new UsagePopup { DataContext = viewModel };
 
-            var trayIcon = new TrayIcon
+            _trayIcon = new TrayIcon
             {
                 Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://ClaudeUsageTray/Assets/icon.ico"))),
                 ToolTipText = "Claude Usage",
@@ -50,15 +51,14 @@ public partial class App : Application
             var quitItem = new NativeMenuItem("Quit");
             quitItem.Click += (_, _) =>
             {
-                trayIcon.Dispose();
                 desktop.Shutdown();
             };
 
-            trayIcon.Menu.Items.Add(showItem);
-            trayIcon.Menu.Items.Add(new NativeMenuItemSeparator());
-            trayIcon.Menu.Items.Add(quitItem);
+            _trayIcon.Menu.Items.Add(showItem);
+            _trayIcon.Menu.Items.Add(new NativeMenuItemSeparator());
+            _trayIcon.Menu.Items.Add(quitItem);
 
-            trayIcon.Clicked += async (_, _) =>
+            _trayIcon.Clicked += async (_, _) =>
             {
                 if (popup.IsVisible)
                 {
@@ -72,7 +72,13 @@ public partial class App : Application
                 }
             };
 
-            trayIcon.IsVisible = true;
+            _trayIcon.IsVisible = true;
+
+            desktop.ShutdownRequested += (_, _) =>
+            {
+                _trayIcon?.Dispose();
+                _httpClient?.Dispose();
+            };
         }
 
         base.OnFrameworkInitializationCompleted();
