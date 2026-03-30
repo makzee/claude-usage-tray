@@ -1,6 +1,6 @@
 using System.Windows.Input;
 
-namespace ClaudeUsageTray.ViewModels;
+namespace ClaudeUsageTray.Core.ViewModels;
 
 public class RelayCommand : ICommand
 {
@@ -20,11 +20,7 @@ public class RelayCommand : ICommand
         _canExecute = canExecute;
     }
 
-    public event EventHandler? CanExecuteChanged
-    {
-        add => CommandManager.RequerySuggested += value;
-        remove => CommandManager.RequerySuggested -= value;
-    }
+    public event EventHandler? CanExecuteChanged;
 
     public bool CanExecute(object? parameter) => _canExecute?.Invoke() ?? true;
 
@@ -45,5 +41,10 @@ public class RelayCommand : ICommand
         {
             _execute?.Invoke();
         }
+    }
+
+    public void RaiseCanExecuteChanged()
+    {
+        CanExecuteChanged?.Invoke(this, EventArgs.Empty);
     }
 }

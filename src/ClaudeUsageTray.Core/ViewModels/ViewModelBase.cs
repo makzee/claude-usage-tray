@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace ClaudeUsageTray.ViewModels;
+namespace ClaudeUsageTray.Core.ViewModels;
 
 public abstract class ViewModelBase : INotifyPropertyChanged
 {

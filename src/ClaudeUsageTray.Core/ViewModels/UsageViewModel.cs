@@ -3,7 +3,7 @@ using System.Net.Http;
 using ClaudeUsageTray.Core.Models;
 using ClaudeUsageTray.Core.Services;
 
-namespace ClaudeUsageTray.ViewModels;
+namespace ClaudeUsageTray.Core.ViewModels;
 
 public class UsageCategoryItem : ViewModelBase
 {
@@ -42,7 +42,6 @@ public class UsageViewModel : ViewModelBase
         ["seven_day_oauth_apps"] = "Weekly (OAuth Apps)",
     };
 
-    // Display order: five_hour first, then seven_day, then alphabetical
     private static readonly List<string> DisplayOrder = new()
     {
         "five_hour", "seven_day", "seven_day_sonnet", "seven_day_opus",
@@ -96,7 +95,6 @@ public class UsageViewModel : ViewModelBase
 
             Categories.Clear();
 
-            // Add known keys in display order, then any unknown keys alphabetically
             var added = new HashSet<string>();
 
             foreach (var key in DisplayOrder)
@@ -176,7 +174,6 @@ public class UsageViewModel : ViewModelBase
         if (KnownLabels.TryGetValue(key, out var label))
             return label;
 
-        // Unknown future key: convert snake_case to Title Case
         return string.Join(" ", key.Split('_')
             .Where(w => w.Length > 0)
             .Select(w => char.ToUpper(w[0]) + w[1..]));
@@ -189,7 +186,6 @@ public class UsageViewModel : ViewModelBase
         if (remaining.TotalSeconds <= 0)
             return "Resetting soon";
 
-        // Use countdown format for session, or weekly when < 24 hours away
         if (key == "five_hour" || remaining.TotalHours < 12)
         {
             if (remaining.TotalMinutes < 1)
@@ -199,7 +195,6 @@ public class UsageViewModel : ViewModelBase
             return $"Resets in {(int)remaining.TotalHours}h {remaining.Minutes}m";
         }
 
-        // Weekly categories: show day and time, rounded to nearest minute
         var rounded = new DateTimeOffset(
             resetsAt.Year, resetsAt.Month, resetsAt.Day,
             resetsAt.Hour, resetsAt.Minute, 0, resetsAt.Offset);
