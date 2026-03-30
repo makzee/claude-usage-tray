@@ -24,6 +24,22 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
+            try
+            {
+                InitializeApp(desktop);
+            }
+            catch (Exception ex)
+            {
+                Console.Error.WriteLine($"Failed to start: {ex}");
+                desktop.Shutdown(1);
+            }
+        }
+
+        base.OnFrameworkInitializationCompleted();
+    }
+
+    private void InitializeApp(IClassicDesktopStyleApplicationLifetime desktop)
+    {
             desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
             var credentialService = new PlatformCredentialService();
@@ -79,8 +95,5 @@ public partial class App : Application
                 _trayIcon?.Dispose();
                 _httpClient?.Dispose();
             };
-        }
-
-        base.OnFrameworkInitializationCompleted();
     }
 }
